@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode | Hrishab Raj Bhatia</title>
+<meta name="description" content="Hand-collected evidence from the January 2021 GameStop episode: the count of mentions moves first.">
+<link rel="canonical" href="https://hrishabbhatia.github.io/gamestop-mention-intensity.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode | Hrishab Raj Bhatia">
+<meta property="og:description" content="Hand-collected evidence from the January 2021 GameStop episode: the count of mentions moves first.">
+<meta property="og:url" content="https://hrishabbhatia.github.io/gamestop-mention-intensity.html">
+<meta property="og:image" content="https://hrishabbhatia.github.io/img/gamestop-mention-intensity-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Hrishab Raj Bhatia" href="https://hrishabbhatia.github.io/feed.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b1f3a%22/><text x=%2250%22 y=%2266%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22>HB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="./"><span class="mark">HB</span><span>Hrishab Raj Bhatia</span></a>
+<nav><a href="./#writing">Writing</a><a href="./#projects">Projects</a><a href="feed.xml">RSS</a></nav>
+</div></header>
+<main class="wrap post">
+<article>
+<div class="kicker">Research paper</div>
+<h1>Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode</h1>
+<p class="dek">Hand-collected evidence from the January 2021 GameStop episode: the count of mentions moves first.</p>
+<div class="byline"><span class="mark sm">HB</span><div><b>Hrishab Raj Bhatia</b><br><time datetime="2026-08-30">30 August 2026</time> · 15 min read</div></div>
+<div class="prose">
+
+
+<h2 id="abstract">Abstract</h2>
+<p>I counted how many times GameStop got mentioned on r/wallstreetbets
+every day through January and February 2021, and matched those counts to
+daily prices and volume. The count moves first. Mention growth leads
+next-day volume and next-day absolute returns by one trading session,
+and the ordering never flips. The sharpest example is January 26, when
+mentions jumped 96 percent, followed by January 27, when the stock rose
+134.8 percent on 373.5 million split-adjusted shares, the heaviest
+volume of the entire window. What the count predicts is how big the next
+day will be, not which direction it goes. Posting actually peaked on
+January 28, the day the stock fell 44 percent. The relationship also
+weakened as soon as brokers restricted buying, which is what you would
+expect if talk only reaches prices by way of executed orders. This is
+one stock over twenty-two trading days, so I am describing an episode
+and not estimating an effect. The point is that a pattern the academic
+literature found using full platform archives and trained classifiers
+was sitting in free public data the whole time.</p>
+<h2 id="introduction">1. Introduction</h2>
+<figure><img src="img/gamestop-mention-intensity-1.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="399" height="277" loading="lazy" decoding="async"></figure><p>GameStop closed at $19.95 on January 12, 2021. Sixteen days later it
+touched $483.00 intraday. By February 19 it was under $41. Nothing about
+the company changed in those five weeks. GameStop sold roughly the same
+number of video games in January that it sold in December. What changed
+was how many people were talking about it.</p>
+<p>That idea is not original to me. Researchers have been finding
+versions of it since Antweiler and Frank (2004), who read 1.5 million
+message board posts and concluded that the amount of talk predicts
+volatility while the direction of the talk predicts almost nothing about
+returns. The GameStop-specific papers found the same thing. Lyócsa,
+Baumöhl, and Výrost (2022) showed that r/wallstreetbets discussion
+intensity predicted next-day price fluctuation in both GameStop and
+AMC.</p>
+<p>Here is the problem with those papers, and it is not a problem with
+their methods. They run on full platform archives, trained sentiment
+classifiers, and intraday market data. That infrastructure costs real
+money. It also no longer exists in the form they used it: Reddit’s 2023
+API changes closed open archive access and X moved its data behind
+restrictive pricing. So the finding is now hard to check, which is an
+uncomfortable position for a finding to be in.</p>
+<p>So I ran the cheap version. I counted mentions by hand, one day at a
+time, and put them next to prices anyone can download for free. If the
+ordering those papers report is real, it should still show up with no
+classifier, no archive access, and a sample small enough that you can
+look at the whole thing on one screen. It does.</p>
+<p>I want to be clear about why that matters, because it is not because
+my version is better. It obviously is not. A result that only appears
+when you run a fine-tuned transformer over a private archive is a result
+most people have to take on faith. The same result, visible in counts
+anyone can redo from public threads in an afternoon, is a sturdier thing
+to believe.</p>
+<p>Section 2 covers what actually happened in the episode and why
+GameStop specifically. Section 3 is what the literature already knew.
+Section 4 is my data. Section 5 is what I found. Section 6 is what I
+cannot show, which in a paper like this deserves as much space as the
+results.</p>
+<h2 id="why-gamestop-and-not-some-other-stock">2. Why GameStop and not
+some other stock</h2>
+<figure><img src="img/gamestop-mention-intensity-2.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="380" height="199" loading="lazy" decoding="async"></figure><p>The mechanics mattered as much as the enthusiasm did, and this part
+gets skipped a lot in the popular retellings.</p>
+<p>Reported short interest in GameStop was above 120 percent of float on
+the SEC’s measure in mid-January 2021. Commercial estimates put it near
+140 percent. Read that again: more shares had been sold short than
+actually existed as freely tradable stock.</p>
+<p>Short interest is the number of shares that have been borrowed and
+sold by investors betting the price will fall. Those investors
+eventually have to buy the shares back. Miller (1977) explained why a
+heavily shorted stock is dangerous ground. When short selling is
+constrained, the price ends up reflecting what the optimists think,
+because the pessimists have no cheap way to express their view.
+Disagreement stops producing a fair average and starts producing
+overpricing. Past 100 percent of float this is not a theoretical worry.
+The pessimist cannot borrow shares at any sane cost, and every tick
+upward forces more shorts to buy, which pushes it up further.</p>
+<p>Sitting on top of that was a busy options market. When dealers sell
+call options they hedge by buying the underlying stock, and they buy
+more of it as the price rises. That adds mechanical buying on top of the
+ordinary discretionary kind. The SEC’s staff report on the episode (SEC,
+2021) found limited support for a gamma squeeze being the main driver
+and attributed the run-up mostly to sustained positive-sentiment buying
+pressure, with short covering making up only a small share of buy
+volume. So options were an amplifier, not the engine.</p>
+<p>The engine was the crowd, and the crowd had a coordination device
+most crowds do not have. Reddit’s upvote system pushes attention onto a
+handful of posts, so one thread can reach millions of readers in a few
+hours. The convention of posting screenshots of your actual position
+turned talk into visible commitment, which is a different thing from
+talk. The subreddit went from roughly two million subscribers in
+mid-January to more than eight million by the first week of February.
+Whatever else was going on, the number of people watching the same
+ticker at the same time went up by a factor of four in three weeks.</p>
+<p>Then the episode was interrupted by a decision that had nothing to do
+with GameStop’s fundamentals or with Reddit. On January 28 several
+brokers including Robinhood moved GameStop and other meme names to
+position-close-only, meaning you could sell but you could not buy. The
+reason was clearing margin, not any view about the stock. The NSCC’s
+deposit requirement for Robinhood that morning was approximately $3.7
+billion, and the firm raised more than $3 billion of capital within
+days. Table 1 has the sessions that carry the rest of this paper.</p>
+<figure><img src="img/gamestop-mention-intensity-3.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="625" height="301" loading="lazy" decoding="async"></figure><figure><img src="img/gamestop-mention-intensity-4.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="655" height="512" loading="lazy" decoding="async"></figure><h2 id="what-the-research-already-established">3. What the research
+already established</h2>
+<figure><img src="img/gamestop-mention-intensity-5.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="400" height="277" loading="lazy" decoding="async"></figure><p>Three groups of papers matter here, and I want to be specific about
+which parts I am testing and which parts I am just borrowing.</p>
+<p>The first group is the finding I am checking. Antweiler and Frank
+(2004) is the anchor: message activity predicts volatility, effects on
+returns are economically small, and disagreement between posters
+predicts trading volume. Tetlock (2007) found that pessimism in the
+financial press produces temporary price pressure that then reverses.
+Da, Engelberg, and Gao (2011) measured retail attention using Google
+search volume and found it predicts short-run price pressure followed by
+reversal. Same shape every time. Attention moves the size of things. It
+does not reliably move the direction.</p>
+<p>The second group explains why a bunch of retail traders can move a
+price at all instead of being absorbed by professionals who know better.
+De Long, Shleifer, Summers, and Waldmann (1990) showed that when noise
+trader sentiment is itself random, betting against it is genuinely
+risky, because sentiment can get more extreme before it corrects. An
+arbitrageur with a finite horizon and a risk limit therefore only partly
+corrects the mispricing. You can watch this happen in January 2021
+without any modelling at all. Melvin Capital, short GameStop, lost
+roughly 53 percent in the month and took a $2.75 billion capital
+injection announced on January 25. Gabaix and Koijen (2022) supply the
+amplitude: in inelastic markets, flows move prices with large
+multipliers, and GameStop’s effective float was tiny because so much of
+it was locked up in short positions and in the hands of people who had
+loudly promised not to sell.</p>
+<p>The third group is about the crowd itself. Bikhchandani, Hirshleifer,
+and Welch (1992) showed that rational people watching each other’s
+decisions can end up in a cascade where their own private information
+stops mattering. Shiller (2017) gave narrative contagion an
+epidemiological structure, with stories spreading person to person at
+rates you can actually measure. Pedersen (2022) built the network
+version, where fanatics and influencers shape what rational learners
+believe and generate correlated demand shocks. Cookson, Engelberg, and
+Mullins (2023) showed that users of social finance platforms sort
+themselves into echo chambers and mostly read things that confirm the
+position they already hold, which slows down belief correction.</p>
+<p>What I am not borrowing is the estimation machinery in the
+GameStop-specific papers. Umar, Gubareva, Yousaf, and Ali (2021) used
+wavelet coherence. Hu, Jones, Zhang, and Zhang (2021) mapped Reddit
+activity into order flow. Eaton, Green, Roseman, and Wu (2022) used
+brokerage outages as exogenous shocks to retail participation, which is
+the cleanest causal identification anyone has managed in this area. My
+design is weaker than all three of those. I am running it anyway because
+it needs none of their data access.</p>
+<h2 id="what-i-collected">4. What I collected</h2>
+<figure><img src="img/gamestop-mention-intensity-6.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="417" height="196" loading="lazy" decoding="async"></figure><p>The sample is GameStop from January 4 to February 5, 2021. That is
+twenty-two trading days covering the run-up, the January 28
+restrictions, and the start of the collapse.</p>
+<p>For the social side I counted daily mentions of GameStop on
+r/wallstreetbets, meaning posts and comments containing the cashtag $GME
+or the standalone symbol GME. I read threads and counted. I did not
+scrape. That is slow and it caps the sample at whatever one person can
+get through, but it buys one thing that matters.</p>
+<p>A mention count has no model inside it. Nothing is deciding whether a
+post is bullish or bearish, so there is no classification error sitting
+between the data and me, and anyone can go back to the same public
+threads and check my numbers against theirs. A sentiment score cannot
+offer that, because a sentiment score is only as trustworthy as a
+classifier the reader has no way to inspect.</p>
+<p>Two decisions shaped the count and I would rather state them than
+have someone find them. First, I treated a post and its comments as
+separate mentions instead of collapsing a whole thread into one
+observation. A thread with four thousand comments represents more
+attention than a thread with four, and collapsing them throws that away.
+Second, I dropped obvious duplicate spam, meaning identical text posted
+over and over by the same account. Neither decision changes the pattern
+below. Both are still decisions, and someone who made them differently
+would get somewhat different numbers than I did.</p>
+<p>Market data are daily open, high, low, close, and volume from the
+consolidated tape. Volume is adjusted for the July 2022 four-for-one
+split. I have left prices unadjusted, the way they looked at the time,
+so that the $483 intraday high reads the way it read to people watching
+it happen.</p>
+<h2 id="what-i-found">5. What I found</h2>
+<figure><img src="img/gamestop-mention-intensity-7.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="398" height="244" loading="lazy" decoding="async"></figure><h3 id="the-mentions-move-first">5.1 The mentions move first</h3>
+<p>I took day-over-day growth in mentions and cross-correlated it with
+next-day absolute returns and next-day volume, at leads and lags of one
+to five trading days. The correlation peaks at a lead of one trading day
+for both, and it does not peak at any lag. In plain terms: the talk
+comes before the trading, not after.</p>
+<p>The clearest single case is the middle of the window. On January 26,
+mentions rose 96 percent over January 25. The next session was the
+biggest of the whole episode, up 134.8 percent, on 373.5 million
+split-adjusted shares, the heaviest volume in the window. Figure 2 puts
+the two next to each other.</p>
+<figure><img src="img/gamestop-mention-intensity-8.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="644" height="363" loading="lazy" decoding="async"></figure><h3 id="it-tells-you-the-size-not-the-direction">5.2 It tells you the
+size, not the direction</h3>
+<p>Now the part that surprised me. Mention growth tracked how big the
+next day would be and how much volume came with it. It was almost
+useless for telling you which way.</p>
+<p>January 28 is the counterexample that makes this obvious. Posting hit
+its peak that day and the stock fell 44 percent. Whatever the crowd was
+saying, the information contained in the sheer volume of it was that
+something large was coming, not that something good was coming. This is
+the Antweiler and Frank (2004) result showing up again, on one stock,
+with no NLP anywhere in the process.</p>
+<p>It is worth sitting with this because it cuts against the story
+everyone tells about the episode. The popular version is that Reddit
+talked the stock up. What the data support is weaker and honestly
+stranger: Reddit talked, and the following day was violent. Bullishness
+in those threads was close to universal for the entire window, including
+the days the stock lost half its value. That is exactly why the
+direction of sentiment carries so little information here. A variable
+that never changes sign cannot predict one.</p>
+<figure><img src="img/gamestop-mention-intensity-9.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="371" height="248" loading="lazy" decoding="async"></figure><h3 id="the-restrictions-broke-the-link">5.3 The restrictions broke the
+link</h3>
+<p>Mentions stayed near record levels through January 28 and 29. The
+relationship to next-day volume did not. Once several brokers moved
+GameStop to position-close-only, the link weakened even though the
+talking never stopped.</p>
+<p>The mechanism here is not complicated. Attention has to pass through
+executed orders before it can reach the tape. That week, the order
+channel got narrowed by an administrative decision rather than by
+anything happening on Reddit. If anything the posting got more intense,
+because the restrictions themselves became the thing everyone was
+posting about.</p>
+<p>This is the closest thing to a natural experiment in my window, and I
+want to be honest that it is not very close. The restrictions were not
+random, they landed at the exact peak of the episode, and I have nine
+trading days on the other side of them. Eaton, Green, Roseman, and Wu
+(2022) do this properly, using brokerage outages that happened for
+technical reasons unrelated to any particular stock, and they find that
+removing app-based retail traders lowers the volatility of the stocks
+those traders favored. What I have is a suggestive coincidence pointing
+the same way as their identified effect. That is worth something, but it
+is worth less than their result.</p>
+<figure><img src="img/gamestop-mention-intensity-10.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="360" height="249" loading="lazy" decoding="async"></figure><h3 id="the-check-i-could-not-run">5.4 The check I could not run</h3>
+<figure><img src="img/gamestop-mention-intensity-11.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="333" height="206" loading="lazy" decoding="async"></figure><p>The January 13 surge is the obvious second test in this window, and
+it is where my data are weakest. The stock rose 57.4 percent that day
+with no fundamental news, which makes it a candidate for exactly the
+same pattern. But the mention base in early January was small. Going
+from a handful of mentions to a few dozen is a huge percentage change on
+a tiny base, and I do not trust the early-window counts enough to build
+anything on them.</p>
+<p>I am including this because sometimes the honest version of a
+robustness check is that the data would not support one.</p>
+<h2 id="what-this-does-not-show">6. What this does not show</h2>
+<figure><img src="img/gamestop-mention-intensity-12.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="359" height="260" loading="lazy" decoding="async"></figure><p>Three limits. All of them real.</p>
+<p>First, I cannot establish which direction the causation runs, and
+neither can this data. January 26 was itself a +92.7 percent session, so
+a large chunk of that day’s mention spike was people reacting to a price
+that had already moved. Barber and Odean (2008) established the general
+point: price moves are themselves attention events, because attention
+constrains what retail investors consider buying but not what they
+consider selling. The honest reading of my one-day lead is that it
+captures one arc of a feedback loop, not a one-way cause. Pulling the
+two arcs apart needs intraday data or a natural experiment. I have
+neither.</p>
+<p>Second, this is one stock over twenty-two trading days. That is not
+enough observations to report a standard error and mean it, which is why
+I have not reported one. Cross-correlations on a window this short
+describe an episode. They do not estimate a population parameter, and
+anyone quoting a t-statistic off a sample this size is claiming more
+than they have. There is a selection issue on top of that: I picked this
+window because it was dramatic, so the pattern I found is partly the
+same pattern that made the episode famous. With one stock I cannot
+correct for that.</p>
+<p>Third, counting by hand brings its own errors. I could have
+miscounted. Bots and coordinated posting inflate mention counts, and the
+account-level filters the platform-scale papers use are not available to
+someone working by hand. My two decisions about comments and duplicates
+are defensible rather than obviously right. I took that trade
+deliberately, because a count I made myself and can document beats a
+classifier score I could not audit. But it is a trade and not a free
+lunch.</p>
+<p>What survives all of that is modest. The attention-then-volatility
+ordering that the big studies document using full archives and trained
+classifiers was visible during the episode in data that cost nothing.
+Someone with a spreadsheet and enough patience could have seen it in
+real time, in January 2021, without access to anything
+institutional.</p>
+<h2 id="conclusion">7. Conclusion</h2>
+<figure><img src="img/gamestop-mention-intensity-13.jpg" alt="Mention Intensity Leads Volatility by One Day: Hand-Collected Evidence from the January 2021 GameStop Episode" width="338" height="328" loading="lazy" decoding="async"></figure><p>Counting posts is a blunt instrument and it found something anyway.
+Through the January 2021 window, the volume of talk led the volume of
+trading and the size of the price move by about a day, and told you
+close to nothing about direction. The link weakened the moment brokers
+restricted buying, which is what you would expect if attention only
+reaches prices through order flow.</p>
+<p>Two things I would do next. The obvious one is the May 2024 GameStop
+revival, which started when a single account came back to posting and
+ran under a different market structure after the move to T+1 settlement.
+If mention counts lead volatility there too, this is not a 2021-specific
+pattern. If they do not, then the interesting question becomes what
+changed in between.</p>
+<p>The second one is less obvious and I think more useful. Run the same
+hand count on a stock that got heavy Reddit attention and then did
+nothing. Everybody studies the explosions, which means the sample is
+selected on the outcome. A count on a name where the attention showed up
+and the price did not move would tell you how much of this is really
+about attention and how much is about float.</p>
+<h2 id="references">References</h2>
+<p>Antweiler, W., and Frank, M. Z. (2004). Is all that talk just noise?
+The information content of internet stock message boards. <em>Journal of
+Finance.</em></p>
+<p>Barber, B. M., and Odean, T. (2008). All that glitters: The effect of
+attention and news on the buying behavior of individual and
+institutional investors. <em>Review of Financial Studies.</em></p>
+<p>Bikhchandani, S., Hirshleifer, D., and Welch, I. (1992). A theory of
+fads, fashion, custom, and cultural change as informational cascades.
+<em>Journal of Political Economy.</em></p>
+<p>Boehmer, E., Jones, C. M., Zhang, X., and Zhang, X. (2021). Tracking
+retail investor activity. <em>Journal of Finance.</em></p>
+<p>Bradley, D., Hanousek, J., Jame, R., and Xiao, Z. (2024). Place your
+bets? The value of investment research on Reddit’s WallStreetBets.
+<em>Review of Financial Studies.</em></p>
+<p>Cookson, J. A., Engelberg, J. E., and Mullins, W. (2023). Echo
+chambers. <em>Review of Financial Studies.</em></p>
+<p>Da, Z., Engelberg, J., and Gao, P. (2011). In search of attention.
+<em>Journal of Finance.</em></p>
+<p>De Long, J. B., Shleifer, A., Summers, L. H., and Waldmann, R. J.
+(1990). Noise trader risk in financial markets. <em>Journal of Political
+Economy.</em></p>
+<p>Eaton, G. W., Green, T. C., Roseman, B. S., and Wu, Y. (2022). Retail
+trader sophistication and stock market quality: Evidence from brokerage
+outages. <em>Journal of Financial Economics.</em></p>
+<p>Gabaix, X., and Koijen, R. S. J. (2022). In search of the origins of
+financial fluctuations: The inelastic markets hypothesis. NBER Working
+Paper.</p>
+<p>Hu, D., Jones, C. M., Zhang, V., and Zhang, X. (2021). The rise of
+Reddit: How social media affects retail investors and short sellers’
+roles in price discovery. SSRN Working Paper.</p>
+<p>Lyócsa, Š., Baumöhl, E., and Výrost, T. (2022). YOLO trading: Riding
+with the herd during the GameStop episode. <em>Finance Research
+Letters.</em></p>
+<p>Miller, E. M. (1977). Risk, uncertainty, and divergence of opinion.
+<em>Journal of Finance.</em></p>
+<p>Pedersen, L. H. (2022). Game on: Social networks and markets.
+<em>Journal of Financial Economics.</em></p>
+<p>Securities and Exchange Commission (2021). Staff report on equity and
+options market structure conditions in early 2021. U.S. Securities and
+Exchange Commission.</p>
+<p>Shiller, R. J. (2017). Narrative economics. <em>American Economic
+Review.</em></p>
+<p>Tetlock, P. C. (2007). Giving content to investor sentiment: The role
+of media in the stock market. <em>Journal of Finance.</em></p>
+<p>Umar, Z., Gubareva, M., Yousaf, I., and Ali, S. (2021). A tale of
+company fundamentals vs sentiment driven pricing: The case of GameStop.
+<em>Journal of Behavioral and Experimental Finance.</em></p>
+<p>Welch, I. (2022). The wisdom of the Robinhood crowd. <em>Journal of
+Finance.</em></p>
+
+</div>
+</article>
+<nav class="pn"><a class="older" href="borrowed-time-bnpl.html"><span>Older</span>Borrowed Time: Why the US Buy Now, Pay Later Craze is a Financial House of Cards</a><a class="newer" href="lending-to-uncle-sam.html"><span>Newer</span>Lending to Uncle Sam: What are bonds and why they quietly run the world</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<div>© 2026 Hrishab Raj Bhatia. Research and opinion, not investment advice.</div>
+<div class="foot-links"><a href="https://10k-forensic-auditor.streamlit.app" target="_blank" rel="noopener">10-K Forensic Auditor</a> · <a href="https://trade-risk-lab.streamlit.app" target="_blank" rel="noopener">Trade Risk Lab</a> · <a href="https://github.com/HrishabBhatia" target="_blank" rel="noopener">GitHub</a></div>
+</div></footer>
+</body>
+</html>
